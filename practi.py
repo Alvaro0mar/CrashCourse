@@ -1,1 +1,20 @@
-print("Hola, Mundo!")
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+np.random.seed(42)
+
+n = 100
+temperatura = np.random.uniform(20, 40, n)
+nutrientes = np.random.uniform(1, 10, n)
+
+od600 = 0.15 * temperatura + 0.4 * nutrientes + np.random.normal(0, 1, n)
+
+datos = pd.DataFrame({
+    "temperatura": temperatura,
+    "nutrientes": nutrientes,
+    "od600": od600
+})
+
+print(datos.head())
