@@ -39,3 +39,15 @@ comparacion = pd.DataFrame({
     "Real": y_probar,
     "Predicción": predicciones})
 print(comparacion.head(10))
+
+from sklearn.metrics import mean_absolute_error, r2_score
+
+error = mean_absolute_error(y_probar, predicciones)
+r2 = r2_score(y_probar, predicciones)
+
+print("Error promedio (MAE):", error)
+print("R² (qué tan bien explica el modelo los datos):", r2)
+
+nueva_muestra = pd.DataFrame({"temperatura": [37], "nutrientes": [8]})
+prediccion_nueva = modelo.predict(nueva_muestra)
+print("Predicción de OD600 para 37°C y nutrientes=8:", prediccion_nueva[0])
